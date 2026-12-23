@@ -76,7 +76,18 @@
   const slug = location.pathname.match(/\/books\/([^/]+)/)?.[1];
   const book = books[slug];
   const cleanTitle = () => book?.title || document.title.split('|')[0].replace(/ by Dr N T Pisharam/i,'').replace(/— Dr N T Pisharam/i,'').trim();
-  const buyUrl = (domain, format) => `https://www.${domain}/s?k=${encodeURIComponent(`${cleanTitle()} Dr N T Pisharam ${format}`)}`;
+  const ukEditions = {
+    'fathers-mistakes-sons-wisdom': {Paperback:'1739770919'},
+    'be-and-become': {Paperback:'1739770927'},
+    'flight-of-the-queen-bee': {Kindle:'B0H48M8HJX',Paperback:'1739770935'},
+    'the-zolbrent-knot-knight-to-f3': {Kindle:'B0H9T9KV31',Paperback:'1739770900'},
+    'torsades-de-pointes-the-pulse-breaker': {Paperback:'1739770943'},
+    'zero-intent-the-zwischenzug': {Paperback:'1739770986'}
+  };
+  const paperbackOnly = new Set(['fathers-mistakes-sons-wisdom','be-and-become']);
+  const buyUrl = (domain, format) => domain === 'amazon.co.uk' && ukEditions[slug]?.[format]
+    ? `https://www.${domain}/dp/${ukEditions[slug][format]}`
+    : `https://www.${domain}/s?k=${encodeURIComponent(`${cleanTitle()} Dr N T Pisharam ${format}`)}`;
 
   function storeGrid() {
     const wrap = document.createElement('div'); wrap.className = 'hc-store-grid';
@@ -87,7 +98,7 @@
       const kindle = document.createElement('a'); kindle.href = buyUrl(domain,'Kindle'); kindle.target = '_blank'; kindle.rel = 'nofollow sponsored noopener noreferrer'; kindle.textContent = 'Kindle';
       const dot = document.createElement('span'); dot.textContent = '·';
       const paperback = document.createElement('a'); paperback.href = buyUrl(domain,'Paperback'); paperback.target = '_blank'; paperback.rel = 'nofollow sponsored noopener noreferrer'; paperback.textContent = 'Paperback';
-      links.append(kindle,dot,paperback); card.append(title,links); wrap.append(card);
+      if (!paperbackOnly.has(slug)) links.append(kindle,dot); links.append(paperback); card.append(title,links); wrap.append(card);
     });
     return wrap;
   }
@@ -95,7 +106,7 @@
   function buyPanel() {
     const box = document.createElement('div'); box.className = 'hc-buy-panel';
     const intro = document.createElement('p'); intro.className = 'hc-buy-intro';
-    intro.textContent = 'Choose your Amazon store. Kindle and paperback links open in the selected country marketplace, where Amazon shows the current local price, tax, delivery and availability.';
+    intro.textContent = 'Choose your Amazon store. Available-format links open in the selected marketplace, where Amazon shows the current local price, delivery and availability.';
     box.append(intro, storeGrid()); return box;
   }
 
