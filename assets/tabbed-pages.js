@@ -115,10 +115,25 @@
     ['synopsis','Synopsis'],['details','Details'],['buy','Where to Buy'],['contact','Contact']
   ];
 
+  // Only titles with a dedicated cinematic trailer page receive this action.
+  const trailerPages = Object.freeze({
+  "zero-intent-the-zwischenzug": "/screen-rights/zero-intent-the-zwischenzug/",
+  "torsades-de-pointes-the-pulse-breaker": "/screen-rights/torsades-de-pointes-the-pulse-breaker/",
+  "the-zolbrent-knot-knight-to-f3": "/screen-rights/the-zolbrent-knot-knight-to-f3/",
+  "flight-of-the-queen-bee": "/screen-rights/flight-of-the-queen-bee/"
+});
+
   function contentNode(key) {
     const box = document.createElement('div');
     if (key === 'buy') box.append(buyPanel());
     else box.innerHTML = book?.[key] || '<p>Information coming soon.</p>';
+    if (key === 'screen' && trailerPages[slug]) {
+      const action = document.createElement('p'); action.className = 'hc-trailer-action';
+      const link = document.createElement('a'); link.className = 'hc-trailer-link';
+      link.href = trailerPages[slug]; link.textContent = '\u25B6 Watch the cinematic trailer';
+      link.setAttribute('aria-label', `Watch the cinematic trailer for ${cleanTitle()}`);
+      action.append(link); box.prepend(action);
+    }
     return box;
   }
 
@@ -184,6 +199,10 @@
 
   const style=document.createElement('style');
   style.textContent=`
+    .hc-trailer-action{margin:0 0 .65em!important}
+    .hc-trailer-action .hc-trailer-link{display:inline-block;box-sizing:border-box;padding:.55em 1em;background:#e8bc67;color:#211707;border:1px solid #f1d58f;border-radius:8px;font:700 16px/1.4 system-ui,sans-serif;text-decoration:none;max-width:100%;white-space:normal}
+    .hc-trailer-action .hc-trailer-link:hover{background:#f7d88b;color:#211707}
+    .hc-trailer-action .hc-trailer-link:focus-visible{outline:3px solid #fff3dc;outline-offset:3px}
     .hc-buy-panel{height:100%;overflow:auto;padding:2px 2px 5px}
     .hc-buy-intro{margin:0 0 10px;font-size:.82rem;line-height:1.35;opacity:.8}
     .hc-store-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
