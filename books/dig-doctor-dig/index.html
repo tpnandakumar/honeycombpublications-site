@@ -62,7 +62,51 @@ h1 .sub{display:block;font-family:var(--subfont,var(--display));font-size:clamp(
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .hc-nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 30px;border-bottom:1px solid var(--line);font:16px/1.45 system-ui,sans-serif}.hc-nav a{color:var(--text);text-decoration:underline;text-underline-offset:3px}.hc-nav .hc-brand{font-weight:700;color:var(--accent);margin-right:auto}.hc-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.stage{min-height:calc(100vh - 62px)}@media(max-width:600px){.hc-nav{padding:12px 20px}.hc-nav .hc-brand{flex-basis:100%}}
-</style><noscript><style>.panel{display:block}.pane{visibility:visible;opacity:1;transform:none;margin:1rem 0}.tabs{display:none}</style></noscript></head>
+
+/* Compact, accessible book layout. Inactive tabs do not reserve vertical space. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.hc-nav{flex:0 0 auto;padding:10px clamp(14px,3vw,30px);gap:10px;font-size:14px}
+.stage{flex:1;min-height:0;padding:clamp(14px,3vh,28px) clamp(16px,3vw,34px)}
+.card{width:min(1220px,100%);grid-template-columns:minmax(180px,29%) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.cover{width:100%;height:auto;max-height:75vh;max-height:75dvh;object-fit:contain;object-position:center;box-shadow:none;filter:drop-shadow(0 18px 26px rgba(67,48,28,.36))}
+.content{min-width:0}
+.kicker{font-size:10px;margin-bottom:5px}
+h1{font-size:clamp(35px,5vw,62px)}
+.byline{font-size:17px;margin-top:4px}
+.motif{height:clamp(44px,8vh,76px);margin:10px 0 6px}
+.eq{padding:6px 10px;gap:1px;margin-bottom:10px;font-size:11.5px}
+.eq .cap{font-size:9px;margin-top:0}
+.tabs{gap:6px;margin-bottom:10px}
+.tab{font-size:15px;padding:6px 14px}
+.panel{display:block;min-height:0}
+.pane{display:none;visibility:visible;opacity:1;transform:none}
+.pane.show{display:block}
+.pane p{font-size:clamp(17px,1.45vw,20px);line-height:1.34;margin-bottom:7px}
+.pane .first{font-size:clamp(21px,2vw,27px);line-height:1.24}
+.pane a{color:var(--accent);overflow-wrap:anywhere}
+.pane a.buy{color:var(--buytext)}.pane a.buy.second{color:var(--text)}
+.pane .shops{margin:8px 0 10px}
+.pane .store-line{margin-top:12px}
+@media(min-width:761px) and (min-height:480px){
+ body{height:100dvh;min-height:0}
+ .stage{min-height:0;max-height:100%;align-items:center}
+ .card{max-height:100%;min-height:0}
+ .content{max-height:100%;min-height:0;overflow:auto;scrollbar-width:thin}
+}
+@media(min-width:761px) and (max-height:680px){
+ .stage{padding:10px 22px}.card{gap:24px;grid-template-columns:minmax(160px,25%) minmax(0,1fr)}
+ .cover{max-height:72dvh}.kicker{margin:0 0 3px}h1{font-size:clamp(32px,4vw,48px)}
+ .byline{font-size:16px;margin-top:2px}.motif{height:42px;margin:6px 0}.eq{padding:5px 8px;margin-bottom:7px}
+ .tabs{margin-bottom:7px}.tab{font-size:14px;padding:5px 11px}.pane p{font-size:17px;line-height:1.3}.pane .first{font-size:21px}
+}
+@media(max-width:760px){
+ .stage{display:block;padding:16px 16px 22px}.card{grid-template-columns:1fr;gap:12px;text-align:center}
+ .cover{width:auto;max-height:26dvh;max-width:165px;margin:auto}
+ .kicker{letter-spacing:1.5px}.byline{font-size:16px}.motif{height:44px;margin:8px 0}.eq{font-size:11px;text-align:center}
+ .tabs,.shops{justify-content:center}.tab{font-size:14px;padding:5px 10px}.pane p{margin-left:auto;margin-right:auto;text-align:left}
+}
+@media(max-width:360px){.cover{max-height:21dvh}.tab{font-size:13px;padding:5px 8px}.pane p{font-size:16px}}
+</style><noscript><style>.panel{display:block}.pane{display:block!important;visibility:visible;opacity:1;transform:none;margin:1rem 0}.tabs{display:none}</style></noscript></head>
 <body>
 <nav class="hc-nav" aria-label="Honeycomb Publications"><a class="hc-brand" href="/">Honeycomb Publications</a><a href="/books/">All books</a><a href="/author/">Author</a></nav>
 <main class="stage"><div class="card">
@@ -73,25 +117,25 @@ h1 .sub{display:block;font-family:var(--subfont,var(--display));font-size:clamp(
     <div class="byline">Dr N T Pisharam</div>
     <div class="motif"><canvas id="motif" role="img" aria-label="A brush sweeps across the soil and uncovers a buried skeleton"></canvas></div>
     <div class="eq"><span class="row">40 years of bones + 1 young Inca woman = medical school at 63</span><span class="cap">The arithmetic of Ricardo Cortez</span></div>
-    <div class="tabs" role="tablist" aria-label="About the book"><button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Premise</button><button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Themes</button><button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">On screen</button></div>
+    <div class="tabs" role="tablist" aria-label="About the book"><button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Premise</button><button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Themes</button><button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">On Screen</button><button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Details</button><button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Where to Buy</button><button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Contact</button></div>
     <div class="panel">
       <div class="pane show" role="tabpanel" id="p0" aria-labelledby="t0"><p class="first">A man who is very good at digging is very bad at doing nothing.</p><p>For forty years, Ricardo Cortez dug up bones. Then he retired. Then came Killa, a young Inca woman who died of a bone infection long before anyone could have saved her. When her face is rebuilt on a screen, she stops being a find in a tray and becomes a girl who should not have died.</p><p><b>So, at 63, he decides to become a doctor.</b></p></div>
       <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1"><p class="first">Second chances, stubborn old men, and what you owe the ones you could not save.</p><p>Exams to pass, students half his age to befriend, consultants to confuse, and a past he is still digging through. It is warm, quick and rude about hospital life, and it saves its sharpest jokes for the people who think they have seen everything.</p></div>
       <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2"><p style="margin:0 0 .65em"><a href="/screen-rights/dig-doctor-dig/" style="display:inline-block;box-sizing:border-box;padding:.55em 1em;background:#e8bc67;color:#211707;border:1px solid #f1d58f;border-radius:8px;font:700 16px/1.4 system-ui,sans-serif;text-decoration:none;max-width:100%;white-space:normal">▶ Watch the cinematic trailer</a></p><p>A trench in the sun, then a ward under strip lights, and the same man kneeling in both. The newest face on the ward is also the oldest. He has a trowel&rsquo;s worth of stubbornness and a bedside manner picked up from the dead.</p><p class="first">Nobody warned the medical school. Nobody warned the patients either.</p></div>
-    </div>
-    <div class="foot">
-      <div class="shops">
+      <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3"><p class="first">Book details</p><p>November 2026 &middot; 602 pages<br>Paperback <b>978-1-911866-09-1</b> &middot; eBook <b>978-1-911866-10-7</b></p><p>Author: Dr N T Pisharam</p></div>
+      <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4"><p class="first">Where to buy</p><div class="shops">
         <a class="buy" id="amazon" data-isbn="9781911866091" href="https://www.amazon.co.uk/dp/1911866095">Paperback on Amazon</a>
         <a class="buy second" href="https://www.barnesandnoble.com/w/dig-doctor-dig-dr-n-t-pisharam/1151806988">Barnes &amp; Noble</a>
-      </div>
-      <span class="avail">November 2026 &middot; 602 pages<br>Paperback <b>978-1-911866-09-1</b> &middot; eBook <b>978-1-911866-10-7</b><br><label class="store">Amazon store: <select id="store"><option value="co.uk">United Kingdom</option></select></label></span>
+      </div><p class="store-line"><label class="store">Amazon store: <select id="store"><option value="co.uk">United Kingdom</option></select></label></p></div>
+      <div class="pane" role="tabpanel" id="p5" aria-labelledby="t5"><p class="first">Film, television and publishing enquiries</p><p><a href="mailto:honeycombscreenrights@outlook.com?subject=Dig%20DOCTOR%20Dig">honeycombscreenrights@outlook.com</a></p><p><a href="/screen-rights/dig-doctor-dig/">Screen rights and cinematic trailer</a></p></div>
     </div>
   </div>
 </div></main>
 <script>
 const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelectorAll('.pane')];
-function pick(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});panes.forEach((p,k)=>p.classList.toggle('show',k===i));}
-tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus();}}});
+function pick(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});panes.forEach((p,k)=>{p.classList.toggle('show',k===i);p.setAttribute('aria-hidden',String(k!==i))});}
+pick(0);
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d||e.key==='Home'||e.key==='End'){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus();}}});
 // Amazon: open the reader's local store, guessed from the time zone. The reader can change it in the list.
 // Each link searches that store for the paperback ISBN. To link straight to a product, put its Amazon product code (ASIN) here:
 const ASIN='1911866095';
