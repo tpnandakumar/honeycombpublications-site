@@ -11,7 +11,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://honeycombpublications.com/assets/queen-bee-onepage.css">
-<script src="https://honeycombpublications.com/assets/tabbed-pages.js?v=20261223-trailers" defer></script>
+<script src="https://honeycombpublications.com/assets/tabbed-pages.js?v=20261224-queen-official" defer></script>
+<style>
+.queen-screen-inline{display:grid;gap:5px;justify-items:start}
+.queen-screen-inline video{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:16/9;max-height:clamp(140px,24dvh,240px);border:1px solid #e7c15a66;border-radius:7px;background:#070605}
+.queen-screen-links{display:flex;flex-wrap:wrap;gap:5px 14px;font:600 13px/1.4 system-ui,sans-serif;color:#f1d58f}
+.queen-screen-links a:focus-visible{outline:2px solid #f1d58f;outline-offset:2px}
+.queen-card:has(#hc-screen.active) .queen-panel-wrap{min-height:clamp(175px,30dvh,285px)}
+@media(max-width:820px){.queen-screen-inline{justify-items:center}.queen-screen-links{justify-content:center}.queen-screen-inline video{width:min(100%,440px);max-height:none}.queen-card:has(#hc-screen.active) .queen-panel-wrap{min-height:clamp(250px,60vw,300px)}}
+@media(max-width:480px){.queen-card:has(#hc-screen.active) .queen-panel-wrap{min-height:clamp(220px,60vw,280px)}}
+</style>
 </head>
 <body class="queen-onepage">
 <header class="queen-nav">
@@ -56,10 +65,7 @@
           <section class="tab-panel" id="queen-details" role="tabpanel">
             <dl><dt>Author</dt><dd>Dr N T Pisharam</dd><dt>Paperback ISBN</dt><dd>978-1-7397709-3-8</dd><dt>eBook ISBN</dt><dd>978-1-7397709-7-6</dd><dt>Publication date</dt><dd>6 August 2026</dd><dt>Print length</dt><dd>296 pages</dd></dl>
           </section>
-          <section class="tab-panel" id="queen-rights" role="tabpanel">
-            <p class="queen-big">Film and television rights are available.</p><p style="margin:0 0 .65em"><a href="/screen-rights/flight-of-the-queen-bee/" style="display:inline-block;box-sizing:border-box;padding:.55em 1em;background:#e8bc67;color:#211707;border:1px solid #f1d58f;border-radius:8px;font:700 16px/1.4 system-ui,sans-serif;text-decoration:none;max-width:100%;white-space:normal">▶ Watch the cinematic trailer</a></p>
-            <p><a href="mailto:honeycombscreenrights@outlook.com">honeycombscreenrights@outlook.com</a></p>
-          </section>
+          <section class="tab-panel" id="queen-rights" role="tabpanel"><div class="queen-screen-inline"><video controls playsinline preload="none" poster="/screen-rights/flight-of-the-queen-bee/poster-official-20261224.jpg" width="1280" height="720" aria-label="Flight of the Queen Bee official cinematic trailer"><source src="/screen-rights/flight-of-the-queen-bee/trailer-official-20261224.mp4" type="video/mp4">Your browser does not support playback. <a href="/screen-rights/flight-of-the-queen-bee/trailer-official-20261224.mp4">Open the trailer.</a></video><div class="queen-screen-links"><a href="/screen-rights/flight-of-the-queen-bee/">Full-screen trailer &amp; screen rights</a><a href="/screen-rights/flight-of-the-queen-bee/trailer-official-20261224.mp4" download>Download MP4</a></div></div></section>
         </div>
       </section>
 
