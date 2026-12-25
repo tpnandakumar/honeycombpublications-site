@@ -10,8 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=EB+Garamond:ital@0;1&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://honeycombpublications.com/assets/pulse-breaker-onepage.css">
-<script src="https://honeycombpublications.com/assets/tabbed-pages.js?v=20261223-trailers" defer></script>
+<script src="https://honeycombpublications.com/assets/tabbed-pages.js?v=20261225-pulse-official" defer></script>
 <script src="/assets/torsades-synopsis.js" defer></script>
+<style>
+.pulse-screen-inline{display:grid;gap:5px;justify-items:start}
+.pulse-screen-inline video{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:16/9;max-height:clamp(120px,27dvh,245px);object-fit:contain;border:1px solid #e7c15a66;border-radius:7px;background:#070605}
+.pulse-screen-links{display:flex;flex-wrap:wrap;gap:5px 14px;font:600 13px/1.4 system-ui,sans-serif;color:#f1d58f}
+.pulse-screen-links a:focus-visible{outline:2px solid #f1d58f;outline-offset:2px}
+.pulse-card:has(#hc-screen.active) .pulse-panels,.pulse-card:has(#pulse-screen.active) .pulse-panels{min-height:calc(clamp(120px,27dvh,245px) + 40px)}
+@media(min-width:861px) and (max-height:720px){.pulse-card:has(#hc-screen.active) .pulse-monitor,.pulse-card:has(#hc-screen.active) .pulse-equation{display:none}}
+@media(max-width:860px){.pulse-screen-inline{justify-items:center}.pulse-screen-links{justify-content:center}.pulse-screen-inline video{width:min(100%,440px);max-height:none}.pulse-card:has(#hc-screen.active) .pulse-panels,.pulse-card:has(#pulse-screen.active) .pulse-panels{min-height:0}.pulse-card:has(#hc-screen.active) #hc-screen,.pulse-card:has(#pulse-screen.active) #pulse-screen{position:relative}.pulse-card:has(#hc-screen.active) .pulse-cover-wrap,.pulse-card:has(#hc-screen.active) .pulse-monitor,.pulse-card:has(#hc-screen.active) .pulse-equation{display:none}.pulse-card:has(#hc-screen.active){gap:0}}
+</style>
 </head>
 <body class="pulse-page">
 <header class="pulse-nav">
@@ -57,10 +66,7 @@
             <p class="pulse-big">The price a society puts on a human life. Medicine turned against the patient. Trust, stewardship, and the machinery of the state.</p>
             <div class="pulse-graph"><svg width="150" height="74" viewBox="0 0 150 74" aria-hidden="true"><path d="M18 4V62H144M18 62L144 10"/><circle cx="46" cy="52" r="3"/><circle cx="72" cy="45" r="3"/><circle class="danger" cx="106" cy="28" r="3.5"/><circle class="danger" cx="130" cy="18" r="3.5"/></svg><span>Burden →<br>↓ Benefit<br><b>●</b> past the line</span></div>
           </section>
-          <section class="tab-panel" id="pulse-screen" role="tabpanel"><p><a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/" style="color:#e9cc8c;font-weight:bold">Watch the cinematic trailer &amp; enquire about screen rights</a></p>
-            <p class="pulse-big">A hospital that looks entirely ordinary, where the only sign of a killing is a line on a monitor sliding into torsades. Sterile calm against rising dread; a chess motif surfacing across scenes; a villain who never raises his voice.</p>
-            <p class="pulse-comps">For readers and viewers of <strong>Bodies</strong>, <strong>Utopia</strong>, <strong>Black Mirror</strong> and <strong>Line of Duty</strong>.</p>
-          </section>
+          <section class="tab-panel" id="pulse-screen" role="tabpanel"><div class="pulse-screen-inline"><video controls playsinline preload="none" poster="/screen-rights/torsades-de-pointes-the-pulse-breaker/poster-official-20261225.jpg" width="1280" height="720" aria-label="Torsades de Pointes: The Pulse Breaker official cinematic trailer"><source src="/screen-rights/torsades-de-pointes-the-pulse-breaker/trailer-official-20261225.mp4" type="video/mp4">Your browser does not support playback. <a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/trailer-official-20261225.mp4">Open the trailer.</a></video><div class="pulse-screen-links"><a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/">Full-screen trailer &amp; screen rights</a><a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/trailer-official-20261225.mp4" download>Download MP4</a></div></div></section>
           <section class="tab-panel" id="pulse-details" role="tabpanel">
             <dl><dt>Author</dt><dd>Dr N T Pisharam</dd><dt>Paperback ISBN</dt><dd>978-1-7397709-4-5</dd><dt>eBook ISBN</dt><dd>978-1-7397709-6-9</dd><dt>Publication date</dt><dd>13 August 2026</dd><dt>Print length</dt><dd>414 pages</dd></dl>
           </section>
