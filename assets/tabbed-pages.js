@@ -127,6 +127,10 @@
     const box = document.createElement('div');
     if (key === 'buy') box.append(buyPanel());
     else box.innerHTML = book?.[key] || '<p>Information coming soon.</p>';
+    if (key === 'screen' && slug === 'torsades-de-pointes-the-pulse-breaker') {
+      box.innerHTML = `<div class="pulse-screen-inline"><video controls playsinline preload="none" poster="/screen-rights/torsades-de-pointes-the-pulse-breaker/poster-official-20261225.jpg" width="1280" height="720" aria-label="Torsades de Pointes: The Pulse Breaker official cinematic trailer"><source src="/screen-rights/torsades-de-pointes-the-pulse-breaker/trailer-official-20261225.mp4" type="video/mp4">Your browser does not support playback. <a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/trailer-official-20261225.mp4">Open the trailer.</a></video><div class="pulse-screen-links"><a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/">Full-screen trailer &amp; screen rights</a><a href="/screen-rights/torsades-de-pointes-the-pulse-breaker/trailer-official-20261225.mp4" download>Download MP4</a></div></div>`;
+      return box;
+    }
     if (key === 'screen' && slug === 'flight-of-the-queen-bee') {
       box.innerHTML = `<div class="queen-screen-inline"><video controls playsinline preload="none" poster="/screen-rights/flight-of-the-queen-bee/poster-official-20261224.jpg" width="1280" height="720" aria-label="Flight of the Queen Bee official cinematic trailer"><source src="/screen-rights/flight-of-the-queen-bee/trailer-official-20261224.mp4" type="video/mp4">Your browser does not support playback. <a href="/screen-rights/flight-of-the-queen-bee/trailer-official-20261224.mp4">Open the trailer.</a></video><div class="queen-screen-links"><a href="/screen-rights/flight-of-the-queen-bee/">Full-screen trailer &amp; screen rights</a><a href="/screen-rights/flight-of-the-queen-bee/trailer-official-20261224.mp4" download>Download MP4</a></div></div>`;
       return box;
@@ -182,7 +186,7 @@
     });
     const buttons=[...tabBar.querySelectorAll('[role="tab"]')], panels=[...panelHost.querySelectorAll('[role="tabpanel"]')];
     function activate(button){const target=button.getAttribute('aria-controls');buttons.forEach(x=>x.setAttribute('aria-selected',String(x===button)));panels.forEach(x=>{x.classList.toggle('active',x.id===target);if(x.id!==target)x.querySelectorAll('video').forEach(v=>v.pause());});}
-    if(slug==='flight-of-the-queen-bee' && ['#on-screen','#hc-screen','#queen-rights'].includes(location.hash)){const screenTab=buttons.find(x=>x.getAttribute('aria-controls')==='hc-screen');if(screenTab)activate(screenTab);}
+    if(['flight-of-the-queen-bee','torsades-de-pointes-the-pulse-breaker'].includes(slug) && ['#on-screen','#hc-screen','#queen-rights','#pulse-screen'].includes(location.hash)){const screenTab=buttons.find(x=>x.getAttribute('aria-controls')==='hc-screen');if(screenTab)activate(screenTab);}
     buttons.forEach((button,index)=>button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();let next=index;if(event.key==='ArrowRight')next=(index+1)%buttons.length;if(event.key==='ArrowLeft')next=(index-1+buttons.length)%buttons.length;if(event.key==='Home')next=0;if(event.key==='End')next=buttons.length-1;activate(buttons[next]);buttons[next].focus({preventScroll:true});}));
     return true;
   }
