@@ -38,10 +38,10 @@
     "title": "Flight of the Queen Bee cinematic book trailer"
   },
   "dig-doctor-dig": {
-    "video": "trailer-v3.mp4",
-    "poster": "poster.jpg",
-    "caption": "captions-v3.vtt",
-    "title": "Dig DOCTOR Dig cinematic book trailer"
+    "video": "trailer-comic-20261226.mp4",
+    "poster": "poster-comic-20261226.jpg",
+    "caption": null,
+    "title": "Dig DOCTOR Dig official comic book trailer"
   }
 });
   const slug = location.pathname.split('/').filter(Boolean)[1];
