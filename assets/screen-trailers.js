@@ -20,10 +20,11 @@
     "title": "Torsades de Pointes cinematic book trailer"
   },
   "the-zyxth-sense-left-to-learn": {
-    "video": "trailer-v2.mp4",
-    "poster": "poster-v2.jpg",
-    "caption": "captions-v2.vtt",
-    "title": "The Zyxth Sense cinematic book trailer"
+    "video": "trailer-extended-20261229.mp4",
+    "poster": "poster-extended-20261229.jpg",
+    "caption": null,
+    "title": "The Zyxth Sense official extended cinematic book trailer",
+    "short": {"video":"trailer-v2.mp4","poster":"poster-v2.jpg","caption":"captions-v2.vtt","title":"The Zyxth Sense short cinematic teaser"}
   },
   "the-zolbrent-knot-knight-to-f3": {
     "video": "trailer-v2.mp4",
@@ -85,11 +86,35 @@
   const download = document.createElement('a');
   download.href = dir + asset.video; download.download = ''; download.textContent = 'Download MP4';
   links.append(campaign, download); player.append(video, links);
+  if (asset.short) {
+    const selector = document.createElement('select');
+    selector.setAttribute('aria-label','Choose trailer version');
+    selector.className = 'hc-direct-trailer-versions';
+    selector.add(new Option('Official extended trailer · 3:22','extended'));
+    selector.add(new Option('Short teaser · 0:48','short'));
+    selector.addEventListener('change', () => {
+      const cut = selector.value === 'short' ? asset.short : asset;
+      video.pause();
+      source.src = dir + cut.video;
+      video.poster = dir + cut.poster;
+      video.setAttribute('aria-label',cut.title);
+      video.querySelectorAll('track').forEach(t=>t.remove());
+      if (cut.caption) {
+        const t = document.createElement('track');
+        t.kind='captions'; t.label='English'; t.srclang='en'; t.src=dir+cut.caption;
+        video.append(t);
+      }
+      fallback.href = download.href = dir + cut.video;
+      video.load();
+    });
+    player.prepend(selector);
+  }
   panel.replaceChildren(player);
   const style = document.createElement('style');
   style.textContent = `
     .hc-direct-trailer{display:grid;gap:6px;justify-items:start;min-width:0}
     .hc-direct-trailer video{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:16/9;max-height:clamp(120px,22dvh,230px);object-fit:contain;background:#050505;border:1px solid #c6a15c80;border-radius:7px}
+    .hc-direct-trailer-versions{color:inherit;background:#21170f;border:1px solid #c6a15c80;border-radius:5px;padding:4px 7px;max-width:100%;font:600 13px system-ui,sans-serif}
     .hc-direct-trailer-links{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 13px/1.4 system-ui,sans-serif}
     .hc-direct-trailer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     .hc-direct-trailer-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
