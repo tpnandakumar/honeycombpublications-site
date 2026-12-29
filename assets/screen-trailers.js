@@ -20,8 +20,8 @@
     "title": "Torsades de Pointes cinematic book trailer"
   },
   "the-zyxth-sense-left-to-learn": {
-    "video": "trailer-extended-20261229.mp4",
-    "poster": "poster-extended-20261229.jpg",
+    "video": "trailer-extended-20261229-r2.mp4",
+    "poster": "poster-extended-20261229-r2.jpg",
     "caption": null,
     "title": "The Zyxth Sense official extended cinematic book trailer",
     "short": {"video":"trailer-v2.mp4","poster":"poster-v2.jpg","caption":"captions-v2.vtt","title":"The Zyxth Sense short cinematic teaser"}
