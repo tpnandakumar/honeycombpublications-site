@@ -8,10 +8,10 @@
     "title": "Realm of Gwenddydd cinematic book trailer"
   },
   "zero-intent-the-zwischenzug": {
-    "video": "trailer.mp4",
-    "poster": "poster.jpg",
-    "caption": "captions.vtt",
-    "title": "ZERO INTENT cinematic book trailer"
+    "video": "trailer-official-20261230.mp4",
+    "poster": "poster-official-20261230.jpg",
+    "caption": null,
+    "title": "ZERO INTENT official cinematic book trailer"
   },
   "torsades-de-pointes-the-pulse-breaker": {
     "video": "trailer-official-20261225.mp4",
